@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Knowledge Base</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --bg-primary: #FAF3E0;
+            --accent: #BF5700;
+            --secondary: #785A48;
+            --text-primary: #3D352E;
+            --text-secondary: #5D5348;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 10px 15px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background-color: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .prompt-counter {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            background-color: rgba(191, 87, 0, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+        
+        .counter-number {
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .search-container {
+            flex-grow: 1;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 1px solid var(--secondary);
+            border-radius: 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(191, 87, 0, 0.2);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #a04a00;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(191, 87, 0, 0.1);
+        }
+        
+        main {
+            padding: 30px 0;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--secondary);
+            padding-bottom: 15px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab:hover {
+            background-color: rgba(191, 87, 0, 0.1);
+        }
+        
+        .tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .category-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 4px solid var(--accent);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .category-card.new-category {
+            border-left-color: #2ecc71;
+        }
+        
+        .category-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+        
+        .category-description {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .category-count {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            background-color: #2ecc71;
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 8px;
+            text-transform: uppercase;
+        }
+        
+        .prompts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .prompt-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prompt-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .prompt-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .prompt-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+        
+        .prompt-category {
+            font-size: 12px;
+            color: var(--accent);
+            background-color: rgba(191, 87, 0, 0.1);
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+        
+        .prompt-description {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .prompt-use-case {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .favorite-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+        
+        .favorite-btn:hover {
+            color: var(--accent);
+        }
+        
+        .favorite-btn.active {
+            color: var(--accent);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--bg-primary);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: slideIn 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+        
+        .modal-close:hover {
+            color: var(--accent);
+        }
+        
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        
+        .modal-prompt-text {
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .modal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .meta-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+        
+        .meta-value {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid var(--secondary);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--accent);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 2000;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .notification.success {
+            background-color: #2ecc71;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .empty-state-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .empty-state-description {
+            margin-bottom: 20px;
+        }
+        
+        .add-prompt-form {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--secondary);
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+        }
+        
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(191, 87, 0, 0.2);
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 150px;
+        }
+        
+        .filter-label {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .shortcuts-info {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .shortcuts-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .shortcuts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .shortcut-key {
+            background-color: var(--secondary);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .bulk-import-info {
+            background-color: rgba(191, 87, 0, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .bulk-import-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+        
+        .bulk-import-example {
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .search-container {
+                max-width: 100%;
+            }
+            
+            .categories-grid, .prompts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                width: 95%;
+            }
+            
+            .filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">P</div>
+                    <span>Prompt Knowledge Base</span>
+                </div>
+                <div class="prompt-counter">
+                    <span>Total Prompts:</span>
+                    <span class="counter-number" id="promptCounter">0</span>
+                </div>
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" placeholder="Search prompts by keyword..." id="searchInput">
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="shortcutsBtn">
+                        <span>⌨️</span> Shortcuts
+                    </button>
+                    <button class="btn btn-secondary" id="bulkImportBtn">
+                        <span>📥</span> Bulk Import
+                    </button>
+                    <button class="btn btn-primary" id="addPromptBtn">
+                        <span>+</span> Add Prompt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="tabs">
+                <div class="tab active" data-tab="categories">Categories</div>
+                <div class="tab" data-tab="recent">Recently Used</div>
+                <div class="tab" data-tab="favorites">Favorites</div>
+                <div class="tab" data-tab="all">All Prompts</div>
+            </div>
+
+            <div class="content-section active" id="categories">
+                <h2 class="section-title">Prompt Categories</h2>
+                <div class="categories-grid" id="categoriesGrid">
+                    <!-- Categories will be dynamically loaded here -->
+                </div>
+            </div>
+
+            <div class="content-section" id="recent">
+                <h2 class="section-title">Recently Used Prompts</h2>
+                <div class="prompts-grid" id="recentPromptsGrid">
+                    <!-- Recently used prompts will be dynamically loaded here -->
+                </div>
+                <div class="empty-state" id="recentEmptyState" style="display: none;">
+                    <div class="empty-state-icon">📋</div>
+                    <div class="empty-state-title">No recently used prompts</div>
+                    <div class="empty-state-description">Your recently used prompts will appear here</div>
+                </div>
+            </div>
+
+            <div class="content-section" id="favorites">
+                <h2 class="section-title">Favorite Prompts</h2>
+                <div class="prompts-grid" id="favoritesPromptsGrid">
+                    <!-- Favorite prompts will be dynamically loaded here -->
+                </div>
+                <div class="empty-state" id="favoritesEmptyState" style="display: none;">
+                    <div class="empty-state-icon">⭐</div>
+                    <div class="empty-state-title">No favorite prompts</div>
+                    <div class="empty-state-description">Your favorite prompts will appear here</div>
+                </div>
+            </div>
+
+            <div class="content-section" id="all">
+                <h2 class="section-title">All Prompts</h2>
+                <div class="filter-container">
+                    <div class="filter-group">
+                        <label class="filter-label">Category</label>
+                        <select class="form-select" id="categoryFilter">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Complexity</label>
+                        <select class="form-select" id="complexityFilter">
+                            <option value="">All Levels</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Use Case</label>
+                        <select class="form-select" id="useCaseFilter">
+                            <option value="">All Use Cases</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="prompts-grid" id="allPromptsGrid">
+                    <!-- All prompts will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for viewing prompts -->
+    <div class="modal" id="promptModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Prompt Title</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Category</div>
+                        <div class="meta-value" id="modalCategory">-</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Complexity</div>
+                        <div class="meta-value" id="modalComplexity">-</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Use Case</div>
+                        <div class="meta-value" id="modalUseCase">-</div>
+                    </div>
+                </div>
+                <div class="modal-prompt-text" id="modalPromptText">Prompt text goes here...</div>
+                <div class="meta-item">
+                    <div class="meta-label">Description</div>
+                    <div class="meta-value" id="modalDescription">-</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modalFavoriteBtn">
+                    <span>⭐</span> <span id="modalFavoriteText">Add to Favorites</span>
+                </button>
+                <button class="btn btn-primary" id="modalCopyBtn">
+                    <span>📋</span> Copy Prompt
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for adding prompts -->
+    <div class="modal" id="addPromptModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Prompt</h3>
+                <button class="modal-close" id="addPromptModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addPromptForm">
+                    <div class="form-group">
+                        <label class="form-label" for="promptTitle">Title</label>
+                        <input type="text" class="form-input" id="promptTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="promptCategory">Category</label>
+                        <select class="form-select" id="promptCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="Best Practices">Best Practices</option>
+                            <option value="Project-Based Prompting">Project-Based Prompting</option>
+                            <option value="Specific Prompts & Use Cases">Specific Prompts & Use Cases</option>
+                            <option value="ChatGPT Cheat Codes">ChatGPT Cheat Codes</option>
+                            <option value="Advanced Prompting Techniques">Advanced Prompting Techniques</option>
+                            <option value="Custom">Custom</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="customCategoryGroup" style="display: none;">
+                        <label class="form-label" for="customCategory">Custom Category</label>
+                        <input type="text" class="form-input" id="customCategory" placeholder="Enter new category name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="promptComplexity">Complexity</label>
+                        <select class="form-select" id="promptComplexity" required>
+                            <option value="">Select complexity</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="promptUseCase">Use Case</label>
+                        <input type="text" class="form-input" id="promptUseCase" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="promptDescription">Description</label>
+                        <textarea class="form-textarea" id="promptDescription" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="promptText">Prompt Text</label>
+                        <textarea class="form-textarea" id="promptText" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelAddPrompt">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Prompt</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for bulk import -->
+    <div class="modal" id="bulkImportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Bulk Import Prompts</h3>
+                <button class="modal-close" id="bulkImportModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="bulk-import-info">
+                    <div class="bulk-import-title">How to format your prompts:</div>
+                    <p>Paste your prompts in the format shown below. Each prompt should have the required fields separated by a line of dashes (---).</p>
+                    <div class="bulk-import-example">Title: Email Marketing Campaign
+Category: Specific Prompts & Use Cases
+Complexity: intermediate
+Use Case: Marketing
+Description: Create a comprehensive email marketing campaign
+Text: Create a detailed email marketing campaign for [product/service] targeting [audience]. Include:
+1. Subject line options
+2. Email body content
+3. Call-to-action suggestions
+4. Follow-up sequence
+---
+Title: Customer Service Response
+Category: Best Practices
+Complexity: beginner
+Use Case: Customer Support
+Description: Generate a professional customer service response
+Text: Write a professional response to a customer who [describe issue]. The response should:
+1. Acknowledge the customer's concern
+2. Apologize if necessary
+3. Provide a solution or next steps
+4. Maintain a helpful and empathetic tone</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="bulkImportText">Paste your prompts here:</label>
+                    <textarea class="form-textarea" id="bulkImportText" rows="15" placeholder="Paste your formatted prompts here..." required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBulkImport">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="processBulkImport">Import Prompts</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for keyboard shortcuts -->
+    <div class="modal" id="shortcutsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Keyboard Shortcuts</h3>
+                <button class="modal-close" id="shortcutsModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcuts-info">
+                    <div class="shortcuts-grid">
+                        <div class="shortcut-item">
+                            <span>Search</span>
+                            <span class="shortcut-key">Ctrl + /</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>Add Prompt</span>
+                            <span class="shortcut-key">Ctrl + N</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>Bulk Import</span>
+                            <span class="shortcut-key">Ctrl + B</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>View Categories</span>
+                            <span class="shortcut-key">Ctrl + 1</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>View Recent</span>
+                            <span class="shortcut-key">Ctrl + 2</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>View Favorites</span>
+                            <span class="shortcut-key">Ctrl + 3</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>View All Prompts</span>
+                            <span class="shortcut-key">Ctrl + 4</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>Close Modal</span>
+                            <span class="shortcut-key">Esc</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span id="notificationText">Prompt copied to clipboard!</span>
+    </div>
+
+    <script>
+        // Sample prompt data
+        const samplePrompts = [
+            {
+                id: 1,
+                title: "Act as a Expert",
+                category: "Best Practices",
+                complexity: "beginner",
+                useCase: "Role Playing",
+                description: "A basic prompt to have the AI act as an expert in a specific field.",
+                text: "Act as an expert in [field]. I will ask you questions about this field, and you will provide detailed, accurate, and helpful answers. If I ask for something outside your expertise, let me know. Do you understand?"
+            },
+            {
+                id: 2,
+                title: "Step-by-Step Thinking",
+                category: "Best Practices",
+                complexity: "intermediate",
+                useCase: "Problem Solving",
+                description: "A prompt that encourages the AI to think through problems step by step.",
+                text: "When solving problems, think step by step. Before providing a final answer, break down the problem into smaller parts, analyze each part, and then synthesize your findings into a comprehensive solution. Show your work and explain your reasoning at each step."
+            },
+            {
+                id: 3,
+                title: "Content Creation Framework",
+                category: "Project-Based Prompting",
+                complexity: "advanced",
+                useCase: "Content Creation",
+                description: "A comprehensive framework for creating high-quality content.",
+                text: "I need you to help me create content about [topic]. Please follow this framework:\n\n1. Research: Provide key information and statistics about [topic].\n2. Outline: Create a detailed outline for the content.\n3. Draft: Write a first draft based on the outline.\n4. Refine: Improve the draft for clarity, engagement, and accuracy.\n5. Finalize: Provide the polished final version.\n\nLet's start with step 1."
+            },
+            {
+                id: 4,
+                title: "Code Review Assistant",
+                category: "Specific Prompts & Use Cases",
+                complexity: "intermediate",
+                useCase: "Programming",
+                description: "A prompt to help review and improve code.",
+                text: "Act as an experienced code reviewer. I will provide you with code written in [language], and you will:\n\n1. Identify potential bugs or errors\n2. Suggest improvements for readability and maintainability\n3. Recommend best practices specific to [language]\n4. Point out any security concerns\n5. Provide specific examples of how to improve the code\n\nHere is the code I'd like you to review:\n\n[code here]"
+            },
+            {
+                id: 5,
+                title: "Continue Text",
+                category: "ChatGPT Cheat Codes",
+                complexity: "beginner",
+                useCase: "Text Generation",
+                description: "A simple prompt to continue text when the AI stops mid-sentence.",
+                text: "Continue"
+            },
+            {
+                id: 6,
+                title: "Chain of Thought Prompting",
+                category: "Advanced Prompting Techniques",
+                complexity: "advanced",
+                useCase: "Complex Reasoning",
+                description: "A technique to improve reasoning by having the AI show its thought process.",
+                text: "Use chain of thought reasoning to answer the following question. This means you should:\n\n1. Break down the question into smaller parts\n2. Reason through each part step by step\n3. Show your thought process explicitly\n4. Arrive at a final answer based on your reasoning\n\nQuestion: [your question here]"
+            },
+            {
+                id: 7,
+                title: "Summarization Expert",
+                category: "Best Practices",
+                complexity: "intermediate",
+                useCase: "Information Processing",
+                description: "A prompt to create concise and accurate summaries.",
+                text: "Act as an expert summarizer. I will provide you with a text, and you will create a concise summary that:\n\n1. Captures the main points and key arguments\n2. Maintains the original meaning and tone\n3. Is significantly shorter than the original text\n4. Is well-structured and easy to understand\n\nThe summary should be no more than [desired length] words. Here is the text to summarize:"
+            },
+            {
+                id: 8,
+                title: "Creative Brainstorming",
+                category: "Project-Based Prompting",
+                complexity: "intermediate",
+                useCase: "Idea Generation",
+                description: "A framework for generating creative ideas.",
+                text: "I need to brainstorm ideas for [project/topic]. Help me by:\n\n1. Asking clarifying questions about my goals and constraints\n2. Generating a diverse set of initial ideas without judgment\n3. Grouping similar ideas together\n4. Expanding on the most promising ideas\n5. Providing a final list of actionable ideas with next steps\n\nLet's start with step 1."
+            },
+            {
+                id: 9,
+                title: "Language Translation",
+                category: "Specific Prompts & Use Cases",
+                complexity: "intermediate",
+                useCase: "Translation",
+                description: "A prompt for accurate and nuanced translation.",
+                text: "Act as a professional translator. I will provide you with text in [source language], and you will translate it into [target language]. Your translation should:\n\n1. Be accurate and faithful to the original meaning\n2. Capture the tone and style of the original\n3. Use natural-sounding language in the target language\n4. Consider cultural context and nuances\n5. Include notes on any particularly challenging phrases or cultural references\n\nHere is the text to translate:"
+            },
+            {
+                id: 10,
+                title: "Regenerate Response",
+                category: "ChatGPT Cheat Codes",
+                complexity: "beginner",
+                useCase: "Response Improvement",
+                description: "A simple prompt to regenerate a response.",
+                text: "Regenerate your response with a different approach."
+            },
+            {
+                id: 11,
+                title: "Few-Shot Learning",
+                category: "Advanced Prompting Techniques",
+                complexity: "advanced",
+                useCase: "Task Learning",
+                description: "A technique to teach the AI a new task with examples.",
+                text: "I want you to learn how to [task]. Here are some examples of how to do it:\n\nExample 1:\nInput: [example input 1]\nOutput: [example output 1]\n\nExample 2:\nInput: [example input 2]\nOutput: [example output 2]\n\nExample 3:\nInput: [example input 3]\nOutput: [example output 3]\n\nNow, perform the task on this input:\nInput: [new input]\nOutput:"
+            },
+            {
+                id: 12,
+                title: "Technical Writing Assistant",
+                category: "Best Practices",
+                complexity: "intermediate",
+                useCase: "Documentation",
+                description: "A prompt to help create clear and effective technical documentation.",
+                text: "Act as a technical writing expert. I will provide you with technical information, and you will help me create documentation that:\n\n1. Is clear, concise, and easy to understand\n2. Is well-structured with appropriate headings and sections\n3. Includes examples where helpful\n4. Uses consistent terminology\n5. Is appropriate for the target audience ([describe audience])\n\nHere is the technical information I want to document:"
+            },
+            {
+                id: 13,
+                title: "Market Research Framework",
+                category: "Project-Based Prompting",
+                complexity: "advanced",
+                useCase: "Business Analysis",
+                description: "A comprehensive framework for conducting market research.",
+                text: "I need to conduct market research for [product/service]. Help me by following this framework:\n\n1. Objectives: Define clear research objectives\n2. Target Audience: Identify and describe the target audience\n3. Competitors: List and analyze key competitors\n4. Market Trends: Identify relevant market trends\n5. Opportunities and Threats: SWOT analysis\n6. Recommendations: Provide actionable recommendations\n\nLet's start with step 1."
+            },
+            {
+                id: 14,
+                title: "Interview Preparation",
+                category: "Specific Prompts & Use Cases",
+                complexity: "intermediate",
+                useCase: "Career Development",
+                description: "A prompt to help prepare for job interviews.",
+                text: "I'm preparing for a job interview for a [position] role at [company type]. Help me prepare by:\n\n1. Listing common interview questions for this type of role\n2. Providing guidance on how to structure effective answers\n3. Conducting a mock interview with me\n4. Giving feedback on my answers\n5. Suggesting questions I should ask the interviewer\n\nLet's start with step 1."
+            },
+            {
+                id: 15,
+                title: "Change Perspective",
+                category: "ChatGPT Cheat Codes",
+                complexity: "beginner",
+                useCase: "Creative Thinking",
+                description: "A prompt to get the AI to approach a problem from a different angle.",
+                text: "Let's approach this from a different perspective."
+            },
+            {
+                id: 16,
+                title: "Tree of Thoughts",
+                category: "Advanced Prompting Techniques",
+                complexity: "advanced",
+                useCase: "Complex Problem Solving",
+                description: "A technique that explores multiple reasoning paths simultaneously.",
+                text: "Use the Tree of Thoughts method to solve the following problem. This means you should:\n\n1. Generate multiple possible approaches or reasoning paths\n2. Explore each path step by step\n3. Evaluate the progress and potential of each path\n4. Self-critique and refine your thinking\n5. Choose the most promising path and continue until you reach a solution\n\nProblem: [your problem here]"
+            }
+        ];
+
+        // App state
+        let prompts = [...samplePrompts];
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        let recentPrompts = JSON.parse(localStorage.getItem('recentPrompts')) || [];
+        let userPrompts = JSON.parse(localStorage.getItem('userPrompts')) || [];
+        let customCategories = JSON.parse(localStorage.getItem('customCategories')) || [];
+        let currentPrompt = null;
+        let activeTab = 'categories';
+
+        // DOM elements
+        const tabs = document.querySelectorAll('.tab');
+        const contentSections = document.querySelectorAll('.content-section');
+        const searchInput = document.getElementById('searchInput');
+        const categoriesGrid = document.getElementById('categoriesGrid');
+        const recentPromptsGrid = document.getElementById('recentPromptsGrid');
+        const favoritesPromptsGrid = document.getElementById('favoritesPromptsGrid');
+        const allPromptsGrid = document.getElementById('allPromptsGrid');
+        const promptModal = document.getElementById('promptModal');
+        const addPromptModal = document.getElementById('addPromptModal');
+        const bulkImportModal = document.getElementById('bulkImportModal');
+        const shortcutsModal = document.getElementById('shortcutsModal');
+        const notification = document.getElementById('notification');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const complexityFilter = document.getElementById('complexityFilter');
+        const useCaseFilter = document.getElementById('useCaseFilter');
+        const recentEmptyState = document.getElementById('recentEmptyState');
+        const favoritesEmptyState = document.getElementById('favoritesEmptyState');
+        const promptCounter = document.getElementById('promptCounter');
+
+        // Initialize app
+        function init() {
+            // Combine sample prompts with user prompts
+            prompts = [...samplePrompts, ...userPrompts];
+            
+            // Update prompt counter
+            updatePromptCounter();
+            
+            // Render categories
+            renderCategories();
+            
+            // Render prompts
+            renderRecentPrompts();
+            renderFavoritesPrompts();
+            renderAllPrompts();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Populate filter options
+            populateFilterOptions();
+        }
+
+        // Update prompt counter
+        function updatePromptCounter() {
+            promptCounter.textContent = prompts.length;
+        }
+
+        // Check if category exists and create new one if needed
+        function ensureCategoryExists(categoryName) {
+            // Get all existing categories
+            const existingCategories = [...new Set(prompts.map(p => p.category))];
+            
+            // Check if the category already exists
+            if (!existingCategories.includes(categoryName)) {
+                // Add to custom categories if not already there
+                if (!customCategories.includes(categoryName)) {
+                    customCategories.push(categoryName);
+                    localStorage.setItem('customCategories', JSON.stringify(customCategories));
+                    return true; // New category created
+                }
+            }
+            return false; // Category already existed
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Tab switching
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabName = tab.dataset.tab;
+                    switchTab(tabName);
+                });
+            });
+
+            // Search
+            searchInput.addEventListener('input', handleSearch);
+
+            // Modal controls
+            document.getElementById('modalClose').addEventListener('click', closePromptModal);
+            document.getElementById('addPromptModalClose').addEventListener('click', closeAddPromptModal);
+            document.getElementById('bulkImportModalClose').addEventListener('click', closeBulkImportModal);
+            document.getElementById('shortcutsModalClose').addEventListener('click', closeShortcutsModal);
+            document.getElementById('cancelAddPrompt').addEventListener('click', closeAddPromptModal);
+            document.getElementById('cancelBulkImport').addEventListener('click', closeBulkImportModal);
+            
+            // Modal buttons
+            document.getElementById('modalCopyBtn').addEventListener('click', copyPromptToClipboard);
+            document.getElementById('modalFavoriteBtn').addEventListener('click', toggleFavorite);
+            
+            // Header buttons
+            document.getElementById('addPromptBtn').addEventListener('click', openAddPromptModal);
+            document.getElementById('bulkImportBtn').addEventListener('click', openBulkImportModal);
+            document.getElementById('shortcutsBtn').addEventListener('click', openShortcutsModal);
+            
+            // Form submission
+            document.getElementById('addPromptForm').addEventListener('submit', handleAddPrompt);
+            document.getElementById('processBulkImport').addEventListener('click', handleBulkImport);
+            
+            // Custom category handling
+            document.getElementById('promptCategory').addEventListener('change', handleCategoryChange);
+            
+            // Filters
+            categoryFilter.addEventListener('change', filterAllPrompts);
+            complexityFilter.addEventListener('change', filterAllPrompts);
+            useCaseFilter.addEventListener('change', filterAllPrompts);
+            
+            // Keyboard shortcuts
+            document.addEventListener('keydown', handleKeyboardShortcuts);
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === promptModal) closePromptModal();
+                if (e.target === addPromptModal) closeAddPromptModal();
+                if (e.target === bulkImportModal) closeBulkImportModal();
+                if (e.target === shortcutsModal) closeShortcutsModal();
+            });
+        }
+
+        // Tab switching
+        function switchTab(tabName) {
+            activeTab = tabName;
+            
+            // Update active tab
+            tabs.forEach(tab => {
+                if (tab.dataset.tab === tabName) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            // Update active content section
+            contentSections.forEach(section => {
+                if (section.id === tabName) {
+                    section.classList.add('active');
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+            
+            // Refresh content if needed
+            if (tabName === 'recent') {
+                renderRecentPrompts();
+            } else if (tabName === 'favorites') {
+                renderFavoritesPrompts();
+            } else if (tabName === 'all') {
+                renderAllPrompts();
+            }
+        }
+
+        // Render categories
+        function renderCategories() {
+            const categories = {};
+            
+            // Count prompts in each category
+            prompts.forEach(prompt => {
+                if (!categories[prompt.category]) {
+                    const isCustom = customCategories.includes(prompt.category);
+                    categories[prompt.category] = {
+                        name: prompt.category,
+                        count: 0,
+                        description: getCategoryDescription(prompt.category),
+                        isCustom: isCustom
+                    };
+                }
+                categories[prompt.category].count++;
+            });
+            
+            // Clear grid
+            categoriesGrid.innerHTML = '';
+            
+            // Render category cards
+            Object.values(categories).forEach(category => {
+                const categoryCard = document.createElement('div');
+                categoryCard.className = `category-card ${category.isCustom ? 'new-category' : ''}`;
+                categoryCard.innerHTML = `
+                    <div class="category-title">
+                        ${category.name}
+                        ${category.isCustom ? '<span class="category-badge">New</span>' : ''}
+                    </div>
+                    <div class="category-description">${category.description}</div>
+                    <div class="category-count">${category.count} prompts</div>
+                `;
+                
+                categoryCard.addEventListener('click', () => {
+                    showCategoryPrompts(category.name);
+                });
+                
+                categoriesGrid.appendChild(categoryCard);
+            });
+        }
+
+        // Get category description
+        function getCategoryDescription(category) {
+            const descriptions = {
+                'Best Practices': 'Essential techniques for effective prompt engineering',
+                'Project-Based Prompting': 'Structured approaches for complex projects',
+                'Specific Prompts & Use Cases': 'Ready-to-use prompts for specific scenarios',
+                'ChatGPT Cheat Codes': 'Quick commands to enhance your interactions',
+                'Advanced Prompting Techniques': 'Sophisticated methods for expert users'
+            };
+            
+            return descriptions[category] || 'Custom category for specialized prompts';
+        }
+
+        // Show prompts from a specific category
+        function showCategoryPrompts(categoryName) {
+            const categoryPrompts = prompts.filter(prompt => prompt.category === categoryName);
+            
+            // Clear all prompts grid
+            allPromptsGrid.innerHTML = '';
+            
+            // Render category prompts
+            categoryPrompts.forEach(prompt => {
+                const promptCard = createPromptCard(prompt);
+                allPromptsGrid.appendChild(promptCard);
+            });
+            
+            // Switch to all prompts tab
+            switchTab('all');
+            
+            // Update category filter
+            categoryFilter.value = categoryName;
+        }
+
+        // Render recent prompts
+        function renderRecentPrompts() {
+            recentPromptsGrid.innerHTML = '';
+            
+            if (recentPrompts.length === 0) {
+                recentEmptyState.style.display = 'block';
+                return;
+            }
+            
+            recentEmptyState.style.display = 'none';
+            
+            // Get recent prompt objects
+            const recentPromptObjects = recentPrompts
+                .map(id => prompts.find(p => p.id === id))
+                .filter(Boolean);
+            
+            // Render recent prompt cards
+            recentPromptObjects.forEach(prompt => {
+                const promptCard = createPromptCard(prompt);
+                recentPromptsGrid.appendChild(promptCard);
+            });
+        }
+
+        // Render favorite prompts
+        function renderFavoritesPrompts() {
+            favoritesPromptsGrid.innerHTML = '';
+            
+            if (favorites.length === 0) {
+                favoritesEmptyState.style.display = 'block';
+                return;
+            }
+            
+            favoritesEmptyState.style.display = 'none';
+            
+            // Get favorite prompt objects
+            const favoritePromptObjects = favorites
+                .map(id => prompts.find(p => p.id === id))
+                .filter(Boolean);
+            
+            // Render favorite prompt cards
+            favoritePromptObjects.forEach(prompt => {
+                const promptCard = createPromptCard(prompt);
+                favoritesPromptsGrid.appendChild(promptCard);
+            });
+        }
+
+        // Render all prompts
+        function renderAllPrompts() {
+            allPromptsGrid.innerHTML = '';
+            
+            // Get filtered prompts
+            const filteredPrompts = getFilteredPrompts();
+            
+            // Render all prompt cards
+            filteredPrompts.forEach(prompt => {
+                const promptCard = createPromptCard(prompt);
+                allPromptsGrid.appendChild(promptCard);
+            });
+        }
+
+        // Get filtered prompts based on current filter values
+        function getFilteredPrompts() {
+            let filtered = [...prompts];
+            
+            // Apply category filter
+            if (categoryFilter.value) {
+                filtered = filtered.filter(prompt => prompt.category === categoryFilter.value);
+            }
+            
+            // Apply complexity filter
+            if (complexityFilter.value) {
+                filtered = filtered.filter(prompt => prompt.complexity === complexityFilter.value);
+            }
+            
+            // Apply use case filter
+            if (useCaseFilter.value) {
+                filtered = filtered.filter(prompt => prompt.useCase === useCaseFilter.value);
+            }
+            
+            return filtered;
+        }
+
+        // Filter all prompts
+        function filterAllPrompts() {
+            renderAllPrompts();
+        }
+
+        // Populate filter options
+        function populateFilterOptions() {
+            // Get unique categories
+            const categories = [...new Set(prompts.map(prompt => prompt.category))];
+            
+            // Populate category filter
+            categoryFilter.innerHTML = '<option value="">All Categories</option>';
+            categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                categoryFilter.appendChild(option);
+            });
+            
+            // Get unique use cases
+            const useCases = [...new Set(prompts.map(prompt => prompt.useCase))];
+            
+            // Populate use case filter
+            useCaseFilter.innerHTML = '<option value="">All Use Cases</option>';
+            useCases.forEach(useCase => {
+                const option = document.createElement('option');
+                option.value = useCase;
+                option.textContent = useCase;
+                useCaseFilter.appendChild(option);
+            });
+        }
+
+        // Create prompt card element
+        function createPromptCard(prompt) {
+            const promptCard = document.createElement('div');
+            promptCard.className = 'prompt-card';
+            promptCard.dataset.id = prompt.id;
+            
+            const isFavorite = favorites.includes(prompt.id);
+            
+            promptCard.innerHTML = `
+                <button class="favorite-btn ${isFavorite ? 'active' : ''}" data-id="${prompt.id}">⭐</button>
+                <div class="prompt-card-header">
+                    <div>
+                        <div class="prompt-title">${prompt.title}</div>
+                        <div class="prompt-category">${prompt.category}</div>
+                    </div>
+                </div>
+                <div class="prompt-description">${prompt.description}</div>
+                <div class="prompt-use-case">Use case: ${prompt.useCase}</div>
+            `;
+            
+            // Add click event to view prompt
+            promptCard.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('favorite-btn')) {
+                    viewPrompt(prompt.id);
+                }
+            });
+            
+            // Add click event to favorite button
+            const favoriteBtn = promptCard.querySelector('.favorite-btn');
+            favoriteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleFavoriteFromCard(prompt.id);
+            });
+            
+            return promptCard;
+        }
+
+        // View prompt in modal
+        function viewPrompt(promptId) {
+            const prompt = prompts.find(p => p.id === promptId);
+            if (!prompt) return;
+            
+            currentPrompt = prompt;
+            
+            // Update modal content
+            document.getElementById('modalTitle').textContent = prompt.title;
+            document.getElementById('modalCategory').textContent = prompt.category;
+            document.getElementById('modalComplexity').textContent = 
+                prompt.complexity.charAt(0).toUpperCase() + prompt.complexity.slice(1);
+            document.getElementById('modalUseCase').textContent = prompt.useCase;
+            document.getElementById('modalPromptText').textContent = prompt.text;
+            document.getElementById('modalDescription').textContent = prompt.description;
+            
+            // Update favorite button
+            const isFavorite = favorites.includes(prompt.id);
+            document.getElementById('modalFavoriteText').textContent = 
+                isFavorite ? 'Remove from Favorites' : 'Add to Favorites';
+            
+            // Show modal
+            promptModal.classList.add('active');
+            
+            // Add to recent prompts
+            addToRecentPrompts(prompt.id);
+        }
+
+        // Close prompt modal
+        function closePromptModal() {
+            promptModal.classList.remove('active');
+            currentPrompt = null;
+        }
+
+        // Copy prompt to clipboard
+        function copyPromptToClipboard() {
+            if (!currentPrompt) return;
+            
+            navigator.clipboard.writeText(currentPrompt.text)
+                .then(() => {
+                    showNotification('Prompt copied to clipboard!');
+                })
+                .catch(err => {
+                    console.error('Failed to copy text: ', err);
+                    showNotification('Failed to copy prompt', true);
+                });
+        }
+
+        // Toggle favorite
+        function toggleFavorite() {
+            if (!currentPrompt) return;
+            
+            const promptId = currentPrompt.id;
+            const index = favorites.indexOf(promptId);
+            
+            if (index === -1) {
+                // Add to favorites
+                favorites.push(promptId);
+                showNotification('Added to favorites!');
+            } else {
+                // Remove from favorites
+                favorites.splice(index, 1);
+                showNotification('Removed from favorites!');
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            
+            // Update UI
+            document.getElementById('modalFavoriteText').textContent = 
+                index === -1 ? 'Remove from Favorites' : 'Add to Favorites';
+            
+            // Update favorite button on card if visible
+            const favoriteBtn = document.querySelector(`.favorite-btn[data-id="${promptId}"]`);
+            if (favoriteBtn) {
+                favoriteBtn.classList.toggle('active');
+            }
+            
+            // Refresh favorites tab if active
+            if (activeTab === 'favorites') {
+                renderFavoritesPrompts();
+            }
+        }
+
+        // Toggle favorite from card
+        function toggleFavoriteFromCard(promptId) {
+            const index = favorites.indexOf(promptId);
+            
+            if (index === -1) {
+                // Add to favorites
+                favorites.push(promptId);
+                showNotification('Added to favorites!');
+            } else {
+                // Remove from favorites
+                favorites.splice(index, 1);
+                showNotification('Removed from favorites!');
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            
+            // Update UI
+            const favoriteBtn = document.querySelector(`.favorite-btn[data-id="${promptId}"]`);
+            if (favoriteBtn) {
+                favoriteBtn.classList.toggle('active');
+            }
+            
+            // Refresh favorites tab if active
+            if (activeTab === 'favorites') {
+                renderFavoritesPrompts();
+            }
+        }
+
+        // Add to recent prompts
+        function addToRecentPrompts(promptId) {
+            // Remove if already in recent
+            const index = recentPrompts.indexOf(promptId);
+            if (index !== -1) {
+                recentPrompts.splice(index, 1);
+            }
+            
+            // Add to beginning
+            recentPrompts.unshift(promptId);
+            
+            // Limit to 10 recent prompts
+            if (recentPrompts.length > 10) {
+                recentPrompts.pop();
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('recentPrompts', JSON.stringify(recentPrompts));
+            
+            // Refresh recent tab if active
+            if (activeTab === 'recent') {
+                renderRecentPrompts();
+            }
+        }
+
+        // Open add prompt modal
+        function openAddPromptModal() {
+            addPromptModal.classList.add('active');
+            document.getElementById('addPromptForm').reset();
+            document.getElementById('customCategoryGroup').style.display = 'none';
+        }
+
+        // Close add prompt modal
+        function closeAddPromptModal() {
+            addPromptModal.classList.remove('active');
+        }
+
+        // Open bulk import modal
+        function openBulkImportModal() {
+            bulkImportModal.classList.add('active');
+            document.getElementById('bulkImportText').value = '';
+        }
+
+        // Close bulk import modal
+        function closeBulkImportModal() {
+            bulkImportModal.classList.remove('active');
+        }
+
+        // Handle category change in add prompt form
+        function handleCategoryChange() {
+            const categorySelect = document.getElementById('promptCategory');
+            const customCategoryGroup = document.getElementById('customCategoryGroup');
+            
+            if (categorySelect.value === 'Custom') {
+                customCategoryGroup.style.display = 'block';
+            } else {
+                customCategoryGroup.style.display = 'none';
+            }
+        }
+
+        // Handle add prompt form submission
+        function handleAddPrompt(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('promptTitle').value;
+            const categorySelect = document.getElementById('promptCategory').value;
+            const customCategory = document.getElementById('customCategory').value;
+            const complexity = document.getElementById('promptComplexity').value;
+            const useCase = document.getElementById('promptUseCase').value;
+            const description = document.getElementById('promptDescription').value;
+            const text = document.getElementById('promptText').value;
+            
+            // Determine category
+            const category = categorySelect === 'Custom' ? customCategory : categorySelect;
+            
+            // Check if category exists and create new one if needed
+            const isNewCategory = ensureCategoryExists(category);
+            
+            // Create new prompt object
+            const newPrompt = {
+                id: Date.now(), // Simple ID generation
+                title,
+                category,
+                complexity,
+                useCase,
+                description,
+                text
+            };
+            
+            // Add to user prompts
+            userPrompts.push(newPrompt);
+            
+            // Save to localStorage
+            localStorage.setItem('userPrompts', JSON.stringify(userPrompts));
+            
+            // Add to main prompts array
+            prompts.push(newPrompt);
+            
+            // Update prompt counter
+            updatePromptCounter();
+            
+            // Refresh UI
+            renderCategories();
+            renderAllPrompts();
+            populateFilterOptions();
+            
+            // Close modal
+            closeAddPromptModal();
+            
+            // Show notification
+            if (isNewCategory) {
+                showNotification(`Prompt added successfully! New category "${category}" created.`, true);
+            } else {
+                showNotification('Prompt added successfully!');
+            }
+        }
+
+        // Handle bulk import
+        function handleBulkImport() {
+            const bulkText = document.getElementById('bulkImportText').value.trim();
+            
+            if (!bulkText) {
+                showNotification('Please paste your prompts', true);
+                return;
+            }
+            
+            // Split by prompt separator (---)
+            const promptBlocks = bulkText.split('---').filter(block => block.trim());
+            
+            if (promptBlocks.length === 0) {
+                showNotification('No valid prompts found', true);
+                return;
+            }
+            
+            const importedPrompts = [];
+            const errors = [];
+            const newCategories = [];
+            
+            // Process each prompt block
+            promptBlocks.forEach((block, index) => {
+                try {
+                    const lines = block.split('\n').filter(line => line.trim());
+                    const promptData = {};
+                    
+                    // Parse each line
+                    lines.forEach(line => {
+                        const colonIndex = line.indexOf(':');
+                        if (colonIndex !== -1) {
+                            const key = line.substring(0, colonIndex).trim().toLowerCase();
+                            const value = line.substring(colonIndex + 1).trim();
+                            
+                            // Map keys to prompt properties
+                            switch (key) {
+                                case 'title':
+                                    promptData.title = value;
+                                    break;
+                                case 'category':
+                                    promptData.category = value;
+                                    break;
+                                case 'complexity':
+                                    promptData.complexity = value.toLowerCase();
+                                    break;
+                                case 'use case':
+                                    promptData.useCase = value;
+                                    break;
+                                case 'description':
+                                    promptData.description = value;
+                                    break;
+                                case 'text':
+                                    promptData.text = value;
+                                    break;
+                            }
+                        }
+                    });
+                    
+                    // Validate required fields
+                    if (!promptData.title || !promptData.category || !promptData.complexity || 
+                        !promptData.useCase || !promptData.description || !promptData.text) {
+                        errors.push(`Prompt ${index + 1}: Missing required fields`);
+                        return;
+                    }
+                    
+                    // Validate complexity
+                    if (!['beginner', 'intermediate', 'advanced'].includes(promptData.complexity)) {
+                        errors.push(`Prompt ${index + 1}: Invalid complexity level`);
+                        return;
+                    }
+                    
+                    // Check if category exists and create new one if needed
+                    const isNewCategory = ensureCategoryExists(promptData.category);
+                    if (isNewCategory) {
+                        newCategories.push(promptData.category);
+                    }
+                    
+                    // Create prompt object
+                    const newPrompt = {
+                        id: Date.now() + index, // Ensure unique IDs
+                        title: promptData.title,
+                        category: promptData.category,
+                        complexity: promptData.complexity,
+                        useCase: promptData.useCase,
+                        description: promptData.description,
+                        text: promptData.text
+                    };
+                    
+                    importedPrompts.push(newPrompt);
+                } catch (error) {
+                    errors.push(`Prompt ${index + 1}: ${error.message}`);
+                }
+            });
+            
+            // Add imported prompts to user prompts
+            userPrompts.push(...importedPrompts);
+            
+            // Save to localStorage
+            localStorage.setItem('userPrompts', JSON.stringify(userPrompts));
+            
+            // Add to main prompts array
+            prompts.push(...importedPrompts);
+            
+            // Update prompt counter
+            updatePromptCounter();
+            
+            // Refresh UI
+            renderCategories();
+            renderAllPrompts();
+            populateFilterOptions();
+            
+            // Close modal
+            closeBulkImportModal();
+            
+            // Show notification
+            if (importedPrompts.length > 0) {
+                let message = `Successfully imported ${importedPrompts.length} prompts!`;
+                if (newCategories.length > 0) {
+                    message += ` Created ${newCategories.length} new categories.`;
+                }
+                showNotification(message, true);
+            }
+            
+            // Show errors if any
+            if (errors.length > 0) {
+                setTimeout(() => {
+                    showNotification(`Some prompts had errors: ${errors.join(', ')}`, true);
+                }, 3000);
+            }
+        }
+
+        // Open shortcuts modal
+        function openShortcutsModal() {
+            shortcutsModal.classList.add('active');
+        }
+
+        // Close shortcuts modal
+        function closeShortcutsModal() {
+            shortcutsModal.classList.remove('active');
+        }
+
+        // Handle search with keyword functionality
+        function handleSearch() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            
+            if (!searchTerm) {
+                // If search is empty, show all prompts in the current view
+                if (activeTab === 'all') {
+                    renderAllPrompts();
+                } else if (activeTab === 'recent') {
+                    renderRecentPrompts();
+                } else if (activeTab === 'favorites') {
+                    renderFavoritesPrompts();
+                }
+                return;
+            }
+            
+            // Split search term into keywords
+            const keywords = searchTerm.split(' ').filter(keyword => keyword.trim());
+            
+            // Filter prompts based on keywords
+            const filteredPrompts = prompts.filter(prompt => {
+                // Check if any keyword matches any field
+                return keywords.some(keyword => {
+                    return (
+                        prompt.title.toLowerCase().includes(keyword) ||
+                        prompt.category.toLowerCase().includes(keyword) ||
+                        prompt.useCase.toLowerCase().includes(keyword) ||
+                        prompt.description.toLowerCase().includes(keyword) ||
+                        prompt.text.toLowerCase().includes(keyword)
+                    );
+                });
+            });
+            
+            // Clear current grid
+            let activeGrid;
+            if (activeTab === 'recent') {
+                activeGrid = recentPromptsGrid;
+            } else if (activeTab === 'favorites') {
+                activeGrid = favoritesPromptsGrid;
+            } else {
+                activeGrid = allPromptsGrid;
+            }
+            
+            activeGrid.innerHTML = '';
+            
+            // Render filtered prompts
+            filteredPrompts.forEach(prompt => {
+                const promptCard = createPromptCard(prompt);
+                activeGrid.appendChild(promptCard);
+            });
+            
+            // Show empty state if no results
+            if (filteredPrompts.length === 0) {
+                const emptyState = document.createElement('div');
+                emptyState.className = 'empty-state';
+                emptyState.innerHTML = `
+                    <div class="empty-state-icon">🔍</div>
+                    <div class="empty-state-title">No results found</div>
+                    <div class="empty-state-description">Try different keywords</div>
+                `;
+                activeGrid.appendChild(emptyState);
+            }
+        }
+
+        // Show notification
+        function showNotification(message, isSuccess = false) {
+            const notificationText = document.getElementById('notificationText');
+            notificationText.textContent = message;
+            
+            if (isSuccess) {
+                notification.classList.add('success');
+            } else {
+                notification.classList.remove('success');
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Handle keyboard shortcuts
+        function handleKeyboardShortcuts(e) {
+            // Ignore if typing in an input field
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') {
+                return;
+            }
+            
+            // Ctrl + / : Focus search
+            if (e.ctrlKey && e.key === '/') {
+                e.preventDefault();
+                searchInput.focus();
+            }
+            
+            // Ctrl + N : Add new prompt
+            if (e.ctrlKey && e.key === 'n') {
+                e.preventDefault();
+                openAddPromptModal();
+            }
+            
+            // Ctrl + B : Bulk import
+            if (e.ctrlKey && e.key === 'b') {
+                e.preventDefault();
+                openBulkImportModal();
+            }
+            
+            // Ctrl + 1 : View categories
+            if (e.ctrlKey && e.key === '1') {
+                e.preventDefault();
+                switchTab('categories');
+            }
+            
+            // Ctrl + 2 : View recent
+            if (e.ctrlKey && e.key === '2') {
+                e.preventDefault();
+                switchTab('recent');
+            }
+            
+            // Ctrl + 3 : View favorites
+            if (e.ctrlKey && e.key === '3') {
+                e.preventDefault();
+                switchTab('favorites');
+            }
+            
+            // Ctrl + 4 : View all prompts
+            if (e.ctrlKey && e.key === '4') {
+                e.preventDefault();
+                switchTab('all');
+            }
+            
+            // Esc : Close modal
+            if (e.key === 'Escape') {
+                if (promptModal.classList.contains('active')) {
+                    closePromptModal();
+                } else if (addPromptModal.classList.contains('active')) {
+                    closeAddPromptModal();
+                } else if (bulkImportModal.classList.contains('active')) {
+                    closeBulkImportModal();
+                } else if (shortcutsModal.classList.contains('active')) {
+                    closeShortcutsModal();
+                }
+            }
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
